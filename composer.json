@@ -10,31 +10,32 @@
     "license": "MIT",
     "require": {
         "php": "^8.4.0 | ^8.5.0",
-        "inertiajs/inertia-laravel": "^3.2.1",
+        "inertiajs/inertia-laravel": "^3.8.0",
         "laravel/chisel": "^0.1.1",
-        "laravel/fortify": "^1.37.3",
-        "laravel/framework": "^13.23.0",
-        "laravel/tinker": "^3.0.2",
-        "laravel/wayfinder": "^0.1.20"
+        "laravel/fortify": "^1.44.0",
+        "laravel/framework": "^13.45.0",
+        "laravel/tinker": "^3.2.0",
+        "laravel/wayfinder": "^0.1.23"
     },
     "require-dev": {
-        "driftingly/rector-laravel": "^2.5.0",
+        "driftingly/rector-laravel": "^2.7.3",
         "fakerphp/faker": "^1.24.1",
-        "larastan/larastan": "^3.10.0",
-        "laravel/boost": "^2.4.13",
+        "larastan/larastan": "^3.15.0",
+        "laravel/boost": "*",
         "laravel/doctor": "^0.1.0",
-        "laravel/pail": "^1.2.7",
-        "laravel/pao": "^1.1.3",
-        "laravel/pint": "^1.30.3",
-        "mockery/mockery": "^1.6.12",
-        "nunomaduro/collision": "^8.9.5",
-        "pestphp/pest": "^5.0.2",
-        "pestphp/pest-plugin-phpstan": "^5.0.0",
-        "pestphp/pest-plugin-rector": "^5.0.1",
-        "pestphp/pest-plugin-browser": "^5.0",
+        "laravel/pail": "^1.3.0",
+        "laravel/pao": "^1.1.6",
+        "laravel/pint": "^1.32.3",
+        "laravel/vet": "^0.2.1",
+        "mockery/mockery": "^1.6.15",
+        "nunomaduro/collision": "^8.9.6",
+        "pestphp/pest": "^5.3.7",
+        "pestphp/pest-plugin-browser": "^5.2.0",
         "pestphp/pest-plugin-laravel": "^5.0.1",
-        "pestphp/pest-plugin-type-coverage": "^5.0",
-        "rector/rector": "^2.5.9",
+        "pestphp/pest-plugin-phpstan": "^5.3.1",
+        "pestphp/pest-plugin-rector": "^5.0.7",
+        "pestphp/pest-plugin-type-coverage": "^5.1.1",
+        "rector/rector": "^2.9.2",
         "roave/security-advisories": "dev-latest"
     },
     "autoload": {
@@ -55,45 +56,44 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
-            "npm install",
-            "npm run build"
+            "pnpm install",
+            "pnpm build"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"npm run dev\" --names='server,queue,vite'"
+            "pnpx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"npm run dev\" --names='server,queue,vite'"
         ],
         "update:requirements": [
             "composer bump",
-            "npx npm-check-updates -u"
+            "pnpx npm-check-updates -u"
         ],
         "lint": [
             "rector",
             "pint --parallel",
-            "npm run lint"
+            "pnpm lint"
         ],
         "test:type-coverage": "pest --type-coverage --min=100",
         "test:lint": [
             "pint --parallel --test",
             "rector --dry-run",
-            "npm run lint:check"
+            "pnpm lint:check"
         ],
         "test:unit": "XDEBUG_MODE=\"coverage\" pest --parallel --coverage --exactly=100.0",
         "test:types": [
             "phpstan",
-            "npm run types:check"
+            "pnpm types:check"
         ],
         "test": [
-            "npm run lint:check",
+            "pnpm lint:check",
             "@test:type-coverage",
-            "npm run types:check"
+            "pnpm types:check"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@php artisan boost:update --ansi"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
@@ -120,10 +120,11 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
+            "laravel/vet": true,
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }

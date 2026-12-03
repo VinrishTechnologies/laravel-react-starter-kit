@@ -1,6 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
 import { useRef } from 'react';
-import UserPasswordController from '@/actions/App/Http/Controllers/UserPasswordController';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -8,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';
-import { edit } from '@/routes/password';
 import type { BreadcrumbItem } from '@/types';
+import UserPasswordController from '@/actions/App/Http/Controllers/UserPasswordController';
+import { edit } from '@/routes/password';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
