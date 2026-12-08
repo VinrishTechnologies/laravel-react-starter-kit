@@ -84,9 +84,10 @@
             "pnpm types:check"
         ],
         "test": [
-            "pnpm lint:check",
+            "@test:lint",
+            "@test:types",
             "@test:type-coverage",
-            "pnpm types:check"
+            "@test:unit"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
