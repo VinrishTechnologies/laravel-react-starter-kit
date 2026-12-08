@@ -78,7 +78,7 @@
             "rector --dry-run",
             "pnpm lint:check"
         ],
-        "test:unit": "XDEBUG_MODE=\"coverage\" pest --parallel --coverage --exactly=100.0",
+        "test:unit": "@php -d xdebug.mode=coverage vendor/bin/pest --parallel --coverage --exactly=100.0",
         "test:types": [
             "phpstan",
             "pnpm types:check"
